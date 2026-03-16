@@ -1,0 +1,131 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$altairis-primary: mat.define-palette(mat.$indigo-palette, 700);
+$altairis-accent: mat.define-palette(mat.$pink-palette, A200);
+$altairis-warn: mat.define-palette(mat.$red-palette);
+
+$altairis-theme: mat.define-light-theme((
+  color: (
+    primary: $altairis-primary,
+    accent: $altairis-accent,
+    warn: $altairis-warn,
+  ),
+  typography: mat.define-typography-config(
+    $font-family: 'Inter, sans-serif'
+  ),
+));
+
+@include mat.all-component-themes($altairis-theme);
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  background-color: #f5f6fa;
+  color: #1a1a2e;
+}
+
+// Layout helpers
+.page-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+}
+
+// Cards
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+// Status badges
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.badge-pendiente  { background: #fff3cd; color: #856404; }
+  &.badge-confirmada { background: #d1e7dd; color: #0a3622; }
+  &.badge-cancelada  { background: #f8d7da; color: #58151c; }
+}
+
+// Stars
+.stars {
+  color: #f59e0b;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+// Table improvements
+.mat-mdc-table {
+  width: 100%;
+  background: white !important;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mat-mdc-header-row {
+  background: #f8fafc !important;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600 !important;
+  color: #64748b !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mat-mdc-row:hover {
+  background: #f8fafc !important;
+}
+
+// Paginator
+.mat-mdc-paginator {
+  background: white !important;
+  border-top: 1px solid #e2e8f0;
+}
+
+// Form fields
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// Snackbar
+.snack-success .mdc-snackbar__surface {
+  background: #10b981 !important;
+}
+.snack-error .mdc-snackbar__surface {
+  background: #ef4444 !important;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .page-container { padding: 16px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
